@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QAHWA — محمصة قهوة مختصة | Specialty Roasters</title>
+  <meta
+    name="description"
+    content="QAHWA Specialty Roasters — حبوب أرابيكا فاخرة محمصة طازجة على دفعات صغيرة، تُشحن في جميع أنحاء مصر. QAHWA specialty single-origin coffee & luxury blends."
+  />
+  <meta name="theme-color" content="#0d0b0a" />
+  <link rel="icon" type="image/png" href="assets/qahwa-favicon.png" />
+
+  <!-- Preconnect Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle grain overlay for organic tactile depth -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    <p data-i18n="announcement.text">
+      شحن مجاني للطلبات فوق 1,000 ج.م داخل القاهرة والمحافظات — استخدم كود
+      <strong class="code-pill">QAHWA10</strong> لخصم 10%
+    </p>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="brand" id="brandLogo" aria-label="QAHWA Specialty Roasters Home">
+        <img src="assets/qahwa-mark.png" alt="QAHWA" class="brand-mark-img" />
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">QAHWA</span>
+          <span class="brand-sub" data-i18n="brand.sub">محمصة مختصة</span>
+        </span>
+      </a>
+
+      <!-- Primary Desktop Nav -->
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#collection" data-i18n="nav.collection">التشكيلة</a>
+        <a href="#collection" data-filter-link="single-origin" data-i18n="nav.origins">محاصيل فردية</a>
+        <a href="#craft" data-i18n="nav.craft">حكايتنا</a>
+        <a href="#brew-guide" data-i18n="nav.brew">دليل التحضير</a>
+        <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="langToggle"
+          aria-label="Switch language"
+        >
+          <span class="lang-option" data-lang-label="ar">ع</span>
+          <span class="lang-divider" aria-hidden="true">/</span>
+          <span class="lang-option" data-lang-label="en">EN</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="searchFocusBtn"
+          aria-label="Search coffee"
+          data-i18n-aria="aria.search"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn has-badge"
+          id="wishlistOpenBtn"
+          aria-label="Wishlist"
+          data-i18n-aria="aria.wishlist"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge-count" id="wishlistCount" hidden>0</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn cart-trigger has-badge"
+          id="cartOpenBtn"
+          aria-label="Shopping Bag"
+          data-i18n-aria="aria.cart"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8z" />
+            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="badge-count" id="cartCount" hidden>0</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h11" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <a href="#collection" data-i18n="nav.collection">التشكيلة</a>
+      <a href="#collection" data-filter-link="single-origin" data-i18n="nav.origins">محاصيل فردية</a>
+      <a href="#craft" data-i18n="nav.craft">حكايتنا</a>
+      <a href="#brew-guide" data-i18n="nav.brew">دليل التحضير</a>
+      <a href="#contact" data-i18n="nav.contact">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/hero.jpg"
+          alt="Freshly extracted espresso with golden crema"
+          class="hero-img"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">محمصة يدوية — القاهرة</p>
+          <h1 class="hero-title" data-i18n="hero.title">
+            طقوس القهوة الفاخرة،<br />محمّصة على نار هادئة
+          </h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            محاصيل أرابيكا نادرة من إثيوبيا وكولومبيا واليمن والبرازيل، تُحمص يومياً
+            بكميات محدودة لإبراز أدق إيحاءات الكاكاو الداكن والياسمين والهيل الأصيل.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#collection" class="btn btn-primary" id="heroShopBtn">
+              <span data-i18n="hero.ctaPrimary">استكشف التشكيلة</span>
+              <svg class="dir-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
+            </a>
+            <a href="#craft" class="btn btn-ghost" data-i18n="hero.ctaSecondary">
+              رحلة التحميص
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-metrics" aria-label="Roastery highlights">
+          <div class="metric-item">
+            <span class="metric-val">88+</span>
+            <span class="metric-label" data-i18n="hero.metric1">تقييم التذوق SCA</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-val">24h</span>
+            <span class="metric-label" data-i18n="hero.metric2">شحن بعد التحميص</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-val">100%</span>
+            <span class="metric-label" data-i18n="hero.metric3">أرابيكا تجارة مباشرة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection Section (Search, Filters & Product Grid) -->
+    <section class="section collection-section" id="collection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-i18n="catalog.eyebrow">مختارات الموسم</p>
+            <h2 class="section-title" data-i18n="catalog.title">تشكيلة القهوة المختصة</h2>
+          </div>
+          <p class="section-desc" data-i18n="catalog.desc">
+            اختر المحصول المناسب ودرجة الطحن المفضلة لديك، من الحبوب الكاملة حتى طحنة الكنكة التركية.
+          </p>
+        </div>
+
+        <!-- Search & Filter Toolbar -->
+        <div class="catalog-toolbar">
+          <div class="category-tabs" role="tablist" aria-label="Product categories" id="categoryTabs">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all" data-i18n="filter.all">الكل</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="single-origin" data-i18n="filter.singleOrigin">محاصيل فردية</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="espresso" data-i18n="filter.espresso">إسبريسو</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="arabic" data-i18n="filter.arabic">عربي وهيل</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="reserve" data-i18n="filter.reserve">إصدارات خاصة</button>
+          </div>
+
+          <div class="toolbar-controls">
+            <label class="search-field" for="searchInput">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                autocomplete="off"
+                placeholder="ابحث بالاسم، المنشأ أو النكهة..."
+                data-i18n-placeholder="filter.searchPlaceholder"
+              />
+            </label>
+
+            <select id="roastFilter" class="select-control" aria-label="Roast level">
+              <option value="all" data-i18n="roast.all">كل درجات التحميص</option>
+              <option value="light" data-i18n="roast.light">فاتح</option>
+              <option value="medium" data-i18n="roast.medium">متوسط</option>
+              <option value="medium-dark" data-i18n="roast.mediumDark">متوسط داكن</option>
+              <option value="dark" data-i18n="roast.dark">داكن</option>
+            </select>
+
+            <select id="sortSelect" class="select-control" aria-label="Sort products">
+              <option value="featured" data-i18n="sort.featured">الترتيب: المختارة</option>
+              <option value="price-asc" data-i18n="sort.priceAsc">السعر: من الأقل للأعلى</option>
+              <option value="price-desc" data-i18n="sort.priceDesc">السعر: من الأعلى للأقل</option>
+              <option value="rating" data-i18n="sort.rating">الأعلى تقييماً</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="resultsCount"></span>
+          <button type="button" class="link-btn" id="clearFiltersBtn" hidden data-i18n="filter.clear">
+            إعادة ضبط التصفية
+          </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title" data-i18n="empty.title">لم نجد محاصيل مطابقة لبحثك</p>
+          <p class="empty-desc" data-i18n="empty.desc">جرّب البحث باسم دولة مثل إثيوبيا أو نكهة مثل الكاكاو أو الهيل.</p>
+          <button type="button" class="btn btn-outline" id="emptyResetBtn" data-i18n="filter.clear">
+            إعادة ضبط التصفية
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft & Heritage Editorial Split -->
+    <section class="section craft-section" id="craft">
+      <div class="container craft-grid">
+        <div class="craft-media">
+          <div class="craft-frame">
+            <img
+              src="assets/roastery_craft.jpg"
+              alt="Artisan hands inspecting freshly roasted Arabica coffee beans"
+              loading="lazy"
+            />
+          </div>
+          <div class="craft-caption">
+            <span class="caption-year">EST. 2019</span>
+            <span data-i18n="craft.caption">تحميص يومي بدفعات لا تتجاوز 12 كجم</span>
+          </div>
+        </div>
+
+        <div class="craft-content">
+          <p class="eyebrow" data-i18n="craft.eyebrow">حكاية QAHWA</p>
+          <h2 class="section-title" data-i18n="craft.title">
+            حرفة تبدأ من المرتفعات وتنتهي في فنجانك
+          </h2>
+          <p class="craft-text" data-i18n="craft.p1">
+            في QAHWA، لا نعامل القهوة كمشروب عابر، بل كحرفة هادئة تبدأ باختيار حبوب أرابيكا عالية
+            الارتفاع عبر علاقات مباشرة مع المزارع، ثم تحميصها بعناية في محمصتنا لإبراز طابعها الأصلي.
+          </p>
+          <p class="craft-text" data-i18n="craft.p2">
+            كل كيس يُختم فور التبريد بصمام أحادي الاتجاه وتاريخ تحميص واضح، ليصلك في ذروة عطره وقوامه
+            سواء كنت تحضّر إسبريسو مخملي أو V60 شفاف أو قهوة عربية بالهيل.
+          </p>
+
+          <ol class="pillars-list">
+            <li>
+              <span class="pillar-num">01</span>
+              <div>
+                <h3 data-i18n="craft.pillar1Title">مصادر مباشرة وموثقة</h3>
+                <p data-i18n="craft.pillar1Desc">انتقاء موسمي من إثيوبيا وكولومبيا واليمن والبرازيل بدرجة تتجاوز 85 نقطة.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-num">02</span>
+              <div>
+                <h3 data-i18n="craft.pillar2Title">منحنى تحميص مخصّص</h3>
+                <p data-i18n="craft.pillar2Desc">نضبط درجة الحرارة وزمن التطوير لكل محصول للحفاظ على الحلاوة الطبيعية.</p>
+              </div>
+            </li>
+            <li>
+              <span class="pillar-num">03</span>
+              <div>
+                <h3 data-i18n="craft.pillar3Title">طحن طازج عند الطلب</h3>
+                <p data-i18n="craft.pillar3Desc">تُطحن الحبوب قبل الشحن مباشرة بالدرجة التي تناسب أداة التحضير الخاصة بك.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Brew Guide Section -->
+    <section class="section brew-section" id="brew-guide">
+      <div class="container">
+        <div class="brew-shell">
+          <div class="brew-header">
+            <div>
+              <p class="eyebrow" data-i18n="brew.eyebrow">وصفة التحضير المثالية</p>
+              <h2 class="section-title" data-i18n="brew.title">دليل QAHWA للتحضير</h2>
+            </div>
+
+            <div class="brew-tabs" role="tablist" aria-label="Brewing methods" id="brewTabs">
+              <button type="button" class="brew-tab active" role="tab" aria-selected="true" data-brew="espresso" data-i18n="brew.espresso">إسبريسو</button>
+              <button type="button" class="brew-tab" role="tab" aria-selected="false" data-brew="v60" data-i18n="brew.v60">V60 ترشيح</button>
+              <button type="button" class="brew-tab" role="tab" aria-selected="false" data-brew="turkish" data-i18n="brew.turkish">كنكة / تركي</button>
+            </div>
+          </div>
+
+          <div class="brew-body" id="brewContent" aria-live="polite">
+            <div class="brew-stats">
+              <div class="brew-stat">
+                <span class="brew-stat-label" data-i18n="brew.labelDose">كمية البن</span>
+                <strong class="brew-stat-value" id="brewDose">18g</strong>
+              </div>
+              <div class="brew-stat">
+                <span class="brew-stat-label" data-i18n="brew.labelWater">المياه / الاستخلاص</span>
+                <strong class="brew-stat-value" id="brewWater">36g</strong>
+              </div>
+              <div class="brew-stat">
+                <span class="brew-stat-label" data-i18n="brew.labelTemp">درجة الحرارة</span>
+                <strong class="brew-stat-value" id="brewTemp">93°C</strong>
+              </div>
+              <div class="brew-stat">
+                <span class="brew-stat-label" data-i18n="brew.labelTime">الزمن</span>
+                <strong class="brew-stat-value" id="brewTime">28s</strong>
+              </div>
+            </div>
+            <p class="brew-note" id="brewNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand footer-brand" aria-label="QAHWA Specialty Roasters">
+            <img src="assets/qahwa-logo-transparent.png" alt="QAHWA Specialty Roasters" class="footer-logo-img" />
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            محاصيل قهوة مختصة محمصة بعناية لعشّاق المذاق الأصيل في القاهرة والعالم العربي.
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 data-i18n="footer.shopTitle">المتجر</h3>
+          <a href="#collection" data-filter-link="single-origin" data-i18n="filter.singleOrigin">محاصيل فردية</a>
+          <a href="#collection" data-filter-link="espresso" data-i18n="filter.espresso">إسبريسو</a>
+          <a href="#collection" data-filter-link="arabic" data-i18n="filter.arabic">عربي وهيل</a>
+          <a href="#collection" data-filter-link="reserve" data-i18n="filter.reserve">إصدارات خاصة</a>
+        </div>
+
+        <div class="footer-links-col">
+          <h3 data-i18n="footer.infoTitle">تواصل معنا</h3>
+          <span data-i18n="footer.address">الزمالك، القاهرة — شارع البرازيل 18</span>
+          <a href="mailto:hello@qahwaroasters.com">hello@qahwaroasters.com</a>
+          <span dir="ltr">+20 10 2450 8890</span>
+          <span data-i18n="footer.hours">يومياً: 9 صباحاً — 11 مساءً</span>
+        </div>
+
+        <div class="footer-newsletter-col">
+          <h3 data-i18n="footer.newsletterTitle">نشرة المحمصة</h3>
+          <p data-i18n="footer.newsletterDesc">اشترك ليصلك موعد المحاصيل الموسمية النادرة وخصم 10% على أول طلب.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input
+              type="email"
+              id="newsletterEmail"
+              required
+              placeholder="بريدك الإلكتروني"
+              data-i18n-placeholder="footer.emailPlaceholder"
+              aria-label="Email address"
+            />
+            <button type="submit" class="btn btn-primary" data-i18n="footer.subscribe">اشترك</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">© 2026 QAHWA Specialty Roasters. جميع الحقوق محفوظة.</p>
+        <button type="button" class="link-btn" id="footerLangBtn" data-i18n="footer.switchLang">
+          Switch to English
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="overlay-backdrop" id="overlayBackdrop" hidden></div>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-dialog quickview-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+    <button type="button" class="modal-close" id="qvCloseBtn" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="qv-grid" id="qvContent"></div>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside class="side-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="drawer-header">
+      <h2 id="cartDrawerTitle" data-i18n="cart.title">سلة التسوق</h2>
+      <button type="button" class="modal-close" id="cartCloseBtn" aria-label="Close cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-progress" id="shippingProgress">
+      <p id="shippingProgressText"></p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgressFill"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <form class="promo-form" id="promoForm">
+        <input
+          type="text"
+          id="promoInput"
+          placeholder="كود الخصم (مثال: QAHWA10)"
+          data-i18n-placeholder="cart.promoPlaceholder"
+          aria-label="Promo code"
+        />
+        <button type="submit" class="btn btn-outline btn-sm" data-i18n="cart.applyPromo">تطبيق</button>
+      </form>
+      <p class="promo-feedback" id="promoFeedback" hidden></p>
+
+      <div class="cart-totals">
+        <div class="total-row">
+          <span data-i18n="cart.subtotal">المجموع الفرعي</span>
+          <span id="cartSubtotal">0</span>
+        </div>
+        <div class="total-row discount-row" id="cartDiscountRow" hidden>
+          <span data-i18n="cart.discount">الخصم (QAHWA10)</span>
+          <span id="cartDiscount">0</span>
+        </div>
+        <div class="total-row">
+          <span data-i18n="cart.shipping">الشحن</span>
+          <span id="cartShipping">0</span>
+        </div>
+        <div class="total-row grand-total">
+          <span data-i18n="cart.total">الإجمالي</span>
+          <span id="cartTotal">0</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="checkoutOpenBtn" data-i18n="cart.checkout">
+        إتمام الطلب
+      </button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="side-drawer" id="wishlistDrawer" role="dialog" aria-modal="true" aria-labelledby="wishlistDrawerTitle" hidden>
+    <div class="drawer-header">
+      <h2 id="wishlistDrawerTitle" data-i18n="wishlist.title">المفضلة</h2>
+      <button type="button" class="modal-close" id="wishlistCloseBtn" aria-label="Close wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer"></div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-dialog checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <button type="button" class="modal-close" id="checkoutCloseBtn" aria-label="Close checkout">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div id="checkoutFormView">
+      <div class="checkout-header">
+        <p class="eyebrow" data-i18n="checkout.eyebrow">الخطوة الأخيرة</p>
+        <h2 id="checkoutTitle" data-i18n="checkout.title">إتمام الطلب</h2>
+      </div>
+
+      <div class="checkout-grid">
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="form-section">
+            <h3 data-i18n="checkout.shippingInfo">بيانات التوصيل</h3>
+            <div class="form-row">
+              <div class="field">
+                <label for="coName" data-i18n="checkout.name">الاسم الكامل *</label>
+                <input type="text" id="coName" required />
+              </div>
+              <div class="field">
+                <label for="coPhone" data-i18n="checkout.phone">رقم الهاتف *</label>
+                <input type="tel" id="coPhone" dir="ltr" placeholder="+20 10..." required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="coEmail" data-i18n="checkout.email">البريد الإلكتروني</label>
+                <input type="email" id="coEmail" dir="ltr" placeholder="name@example.com" />
+              </div>
+              <div class="field">
+                <label for="coCity" data-i18n="checkout.city">المحافظة / المدينة *</label>
+                <select id="coCity" required>
+                  <option value="Cairo" data-i18n="city.cairo">القاهرة</option>
+                  <option value="Giza" data-i18n="city.giza">الجيزة</option>
+                  <option value="New Cairo" data-i18n="city.newCairo">القاهرة الجديدة</option>
+                  <option value="Alexandria" data-i18n="city.alexandria">الإسكندرية</option>
+                  <option value="Mansoura" data-i18n="city.mansoura">المنصورة</option>
+                  <option value="Other" data-i18n="city.other">محافظة أخرى</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="coAddress" data-i18n="checkout.address">العنوان بالتفصيل *</label>
+              <input type="text" id="coAddress" required />
+            </div>
+            <div class="field">
+              <label for="coNotes" data-i18n="checkout.notes">ملاحظات للمندوب (اختياري)</label>
+              <textarea id="coNotes" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 data-i18n="checkout.paymentMethod">طريقة الدفع</h3>
+            <div class="payment-options">
+              <label class="payment-card active">
+                <input type="radio" name="paymentMethod" value="cod" checked />
+                <span class="payment-label" data-i18n="checkout.cod">الدفع عند الاستلام</span>
+                <span class="payment-sub" data-i18n="checkout.codSub">نقداً أو عبر ماكينة الفيزا مع المندوب</span>
+              </label>
+              <label class="payment-card">
+                <input type="radio" name="paymentMethod" value="card" />
+                <span class="payment-label" data-i18n="checkout.card">بطاقة بنكية (تجريبي)</span>
+                <span class="payment-sub" data-i18n="checkout.cardSub">Visa / Mastercard / Meeza</span>
+              </label>
+            </div>
+
+            <div class="card-details" id="cardDetailsFields" hidden>
+              <div class="field">
+                <label for="coCardNumber" data-i18n="checkout.cardNumber">رقم البطاقة</label>
+                <input type="text" id="coCardNumber" dir="ltr" placeholder="4532 •••• •••• 1234" maxlength="19" />
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="coExpiry" data-i18n="checkout.expiry">تاريخ الانتهاء</label>
+                  <input type="text" id="coExpiry" dir="ltr" placeholder="MM/YY" maxlength="5" />
+                </div>
+                <div class="field">
+                  <label for="coCvv">CVV</label>
+                  <input type="text" id="coCvv" dir="ltr" placeholder="123" maxlength="4" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error" id="checkoutError" hidden></p>
+
+          <button type="submit" class="btn btn-primary btn-block" id="placeOrderBtn" data-i18n="checkout.placeOrder">
+            تأكيد الطلب
+          </button>
+        </form>
+
+        <aside class="checkout-summary" id="checkoutSummary"></aside>
+      </div>
+    </div>
+
+    <!-- Order Confirmation Screen -->
+    <div class="checkout-success" id="checkoutSuccessView" hidden>
+      <div class="success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </div>
+      <p class="eyebrow" data-i18n="success.eyebrow">تم استلام طلبك بنجاح</p>
+      <h2 data-i18n="success.title">شكراً لاختيارك QAHWA</h2>
+      <p class="success-ref">
+        <span data-i18n="success.orderNum">رقم الطلب:</span>
+        <strong id="orderRefCode" dir="ltr">QHW-2026-0000</strong>
+      </p>
+      <p class="success-desc" id="successDescText"></p>
+      <button type="button" class="btn btn-primary" id="continueShoppingBtn" data-i18n="success.continue">
+        العودة للتسوق
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
