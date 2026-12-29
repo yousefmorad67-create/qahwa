@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yousefmorad67-create.github.io/qahwa/sitemap.xml
