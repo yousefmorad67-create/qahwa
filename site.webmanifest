@@ -1,0 +1,21 @@
+{
+  "name": "QAHWA — Specialty Roasters",
+  "short_name": "QAHWA",
+  "description": "Luxury bilingual specialty coffee store roasted fresh to order in Egypt.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0b0a",
+  "theme_color": "#0d0b0a",
+  "icons": [
+    {
+      "src": "assets/qahwa-favicon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/qahwa-logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}
